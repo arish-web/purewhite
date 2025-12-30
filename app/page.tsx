@@ -1,102 +1,79 @@
+import Navbar from "@/components/navbar";
 import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="bg-white">
+      <Navbar />
+
       {/* HERO */}
-      <section className="px-6 py-20 text-center max-w-5xl mx-auto">
+      <section className="px-6 py-24 text-center max-w-5xl mx-auto">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-          Fresh Milk, <span className="text-gray-500">Direct from Farmers</span>
+          Run Your <span className="text-gray-500">Milk Delivery Business</span>{" "}
+          Smarter
         </h1>
 
         <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
-          PureWhite connects local dairy farmers directly with consumers.
-          No middlemen. Daily fresh milk. Trusted C2C platform.
+          PureWhite helps milk sellers manage customers, deliveries, and billing
+          — without notebooks or WhatsApp chaos.
         </p>
 
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="mt-10 flex justify-center">
           <Link
-            href="/register?role=buyer"
-            className="rounded-xl bg-black text-white px-8 py-3 text-lg font-medium hover:bg-gray-800 transition"
+            href="/seller-register"
+            className="rounded-xl bg-black text-white px-10 py-4 text-lg font-medium hover:bg-gray-800 transition"
           >
-            Get Fresh Milk
-          </Link>
-
-          <Link
-            href="/register?role=seller"
-            className="rounded-xl border border-gray-300 px-8 py-3 text-lg font-medium hover:bg-gray-100 transition"
-          >
-            Become a Seller
+            Start Free Trial
           </Link>
         </div>
+
+        <p className="mt-4 text-sm text-gray-500">
+          7-day free trial · No credit card required
+        </p>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="bg-gray-50 py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-center">
-            How PureWhite Works
-          </h2>
-
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <FeatureCard
-              title="Local Farmers"
-              desc="Milk comes directly from verified local dairy farmers."
-            />
-            <FeatureCard
-              title="Daily Subscription"
-              desc="Choose your daily milk quantity. Pause or resume anytime."
-            />
-            <FeatureCard
-              title="Fresh & Trusted"
-              desc="No storage. No chemicals. Delivered fresh every day."
-            />
-          </div>
+      {/* FEATURES */}
+      <section id="features" className="bg-gray-50 py-20 px-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          <FeatureCard
+            title="Customer Management"
+            desc="Add customers, control quantities, and manage pause or resume requests."
+          />
+          <FeatureCard
+            title="Daily Delivery Tracking"
+            desc="Automatically track daily milk deliveries with accurate pricing."
+          />
+          <FeatureCard
+            title="Monthly Billing"
+            desc="Generate monthly bills, track payments, and pending dues instantly."
+          />
         </div>
       </section>
 
-      {/* BENEFITS */}
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-3xl font-bold">
-              Why Choose PureWhite?
-            </h2>
+      {/* PRICING */}
+      <section id="pricing" className="py-24 px-6 text-center">
+        <h2 className="text-3xl font-bold">Simple Monthly Pricing</h2>
+        <p className="mt-4 text-gray-600">
+          Choose a plan based on your customer volume.
+        </p>
 
-            <ul className="mt-6 space-y-4 text-gray-600">
-              <li>✅ Direct farmer to consumer (C2C)</li>
-              <li>✅ Fixed daily quantities (500ml – 10L)</li>
-              <li>✅ Transparent pricing</li>
-              <li>✅ Supports local farmers</li>
-            </ul>
-          </div>
-
-          <div className="rounded-2xl bg-gray-100 p-10 text-center">
-            <p className="text-xl font-semibold">
-              “Fresh milk every morning without compromise.”
-            </p>
-            <p className="mt-2 text-gray-500">
-              — PureWhite Promise
-            </p>
-          </div>
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <PriceCard title="Starter" price="₹299 / month" desc="Up to 50 customers" />
+          <PriceCard title="Growth" price="₹599 / month" desc="Up to 200 customers" />
+          <PriceCard title="Pro" price="₹999 / month" desc="Unlimited customers + reports" />
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-black text-white py-20 px-6 text-center">
+      {/* FINAL CTA */}
+      <section className="bg-black text-white py-20 text-center">
         <h2 className="text-3xl md:text-4xl font-bold">
-          Start Your Daily Milk Journey
+          Start Managing Your Milk Business Today
         </h2>
-
-        <p className="mt-4 text-gray-300">
-          Join hundreds of families and farmers using PureWhite.
-        </p>
-
         <Link
-          href="/register"
-          className="inline-block mt-8 rounded-xl bg-white text-black px-8 py-3 text-lg font-medium hover:bg-gray-200 transition"
+          href="/seller-register"
+          className="inline-block mt-8 rounded-xl bg-white text-black px-10 py-4 text-lg font-medium"
         >
-          Create Free Account
+          Start Free Trial
         </Link>
       </section>
 
@@ -108,18 +85,22 @@ export default function Home() {
   );
 }
 
-/* ---------- Small reusable card ---------- */
-function FeatureCard({
-  title,
-  desc,
-}: {
-  title: string;
-  desc: string;
-}) {
+function FeatureCard({ title, desc }: { title: string; desc: string }) {
   return (
-    <div className="rounded-2xl bg-white p-8 shadow-sm border">
+    <div className="rounded-2xl bg-white p-8 shadow-sm border text-center">
       <h3 className="text-xl font-semibold">{title}</h3>
       <p className="mt-3 text-gray-600">{desc}</p>
     </div>
   );
 }
+
+function PriceCard({ title, price, desc }: { title: string; price: string; desc: string }) {
+  return (
+    <div className="rounded-2xl bg-white p-8 shadow-sm border">
+      <h3 className="text-xl font-semibold">{title}</h3>
+      <p className="mt-4 text-2xl font-bold">{price}</p>
+      <p className="mt-2 text-gray-600">{desc}</p>
+    </div>
+  );
+}
+
